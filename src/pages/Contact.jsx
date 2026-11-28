@@ -1,48 +1,49 @@
 
+
+
+// Version Two
+
+
+
+
 import { useState } from "react";
 import "./Contact.css";
 
-const CONTACT_EMAIL = "agboluajeasmau4@gmail.com";
+const FORMSPREE_ENDPOINT = `https://formspree.io/f/${import.meta.env.VITE_FORMSPREE_FORM_ID}`;
 
 function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState("idle");
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    setStatus("submitting");
 
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const business = formData.get("business");
-    const service = formData.get("service");
-    const message = formData.get("message");
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        body: new FormData(form),
+        headers: {
+          Accept: "application/json",
+        },
+      });
 
-    const subject = `Project enquiry from ${name}`;
-
-    const body = `
-Hello Zento,
-
-I would like to discuss a project.
-
-Name: ${name}
-Email: ${email}
-Business: ${business || "Not specified"}
-Service: ${service}
-
-Project details:
-${message}
-    `;
-
-    const mailtoLink = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-
-    window.location.href = mailtoLink;
-    setSubmitted(true);
+      if (response.ok) {
+        setStatus("success");
+        form.reset();
+      } else {
+        setStatus("error");
+      }
+    } catch (error) {
+      console.error("Form submission failed:", error);
+      setStatus("error");
+    }
   }
 
   return (
+   
+
     <main className="contact-page">
       {/* Hero */}
 
@@ -242,14 +243,25 @@ ${message}
                 />
               </div>
 
-              <button
+              {/* <button
                 type="submit"
                 className="home-button contact-submit"
               >
                 Send project enquiry <span>→</span>
+              </button> */}
+              <button
+                type="submit"
+                className="home-button contact-submit"
+                disabled={status === "submitting"}
+              >
+                {status === "submitting"
+                  ? "Sending enquiry..."
+                  : "Send project enquiry"}
+
+                {status !== "submitting" && <span>→</span>}
               </button>
 
-              {submitted && (
+              {/* {submitted && (
                 <p className="contact-form-feedback">
                   Your email application should open
                   with your enquiry. Please send the
@@ -261,7 +273,21 @@ ${message}
                 This form opens your email application.
                 It does not send your enquiry directly
                 from this website.
+              </p> */}
+          {status === "success" && (
+              <p className="contact-form-feedback success">
+                Your enquiry has been sent successfully!
+                Thank you for contacting Zento. We'll be
+                in touch.
               </p>
+            )}
+
+            {status === "error" && (
+              <p className="contact-form-feedback error">
+                We couldn't send your enquiry. Please try
+                again or contact us directly.
+              </p>
+            )}
             </form>
           </div>
         </div>
@@ -294,7 +320,7 @@ ${message}
         </div>
       </section>
     </main>
+    
   );
 }
-
 export default Contact;

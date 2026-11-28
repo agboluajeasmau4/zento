@@ -10,7 +10,8 @@ function Footer() {
         <div className="footer-brand">
           <Link to="/" className="footer-logo">
             <img
-              src="/images/zento-logo.png"
+              // src="/images/zento-logo.png"
+               src={`${import.meta.env.BASE_URL}images/zento-logo.png`}
               alt="Zento — Automate. Convert. Grow."
             />
           </Link>
@@ -36,6 +37,8 @@ function Footer() {
           <Link to="/about">About Zento</Link>
           <Link to="/case-studies">Case Studies</Link>
           <Link to="/privacy">Privacy Policy</Link>
+           <Link to="/terms">Terms & Conditions</Link>
+            <Link to="/feedback">Feedback</Link>
         </div>
 
         {/* Contact */}

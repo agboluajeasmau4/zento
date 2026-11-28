@@ -35,7 +35,8 @@ function Navbar({ theme, toggleTheme }) {
 
         <NavLink to="/" className="navbar-brand">
   <img
-    src="/images/zento-logo.png"
+    // src="/images/zento-logo.png"
+      src={`${import.meta.env.BASE_URL}images/zento-logo.png`}
     alt="Zento — Automate. Convert. Grow."
   />
 </NavLink>

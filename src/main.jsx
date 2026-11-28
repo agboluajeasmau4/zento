@@ -9,3 +9,10 @@ ReactDOM.createRoot(
     <App />
   </React.StrictMode>
 );
+
+
+
+// git add .
+// git commit -m "Update Zento website"
+// git push origin main
+// npm run deploy

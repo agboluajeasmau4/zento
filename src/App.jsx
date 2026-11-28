@@ -18,6 +18,8 @@ import About from "./pages/About";
 import CaseStudies from "./pages/CaseStudies";
 import Contact from "./pages/Contact";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Terms from "./pages/Terms";
+import Feedback from "./pages/Feedback";
 import "./styles.css";
 
 // SEO metadata for each page
@@ -68,6 +70,21 @@ const pageSEO = {
     keywords:
       "contact Zento, business automation consultation, custom software Nigeria, Zento digital solutions",
   },
+  "/privacy": {
+  title: "Privacy Policy | Zento",
+  description:
+    "Read how Zento collects, uses and protects personal information across its website, services and digital solutions.",
+  keywords:
+    "Zento privacy policy, data protection, personal information, Zento Nigeria",
+},
+
+"/terms": {
+  title: "Terms and Conditions | Zento",
+  description:
+    "Review the terms governing the use of Zento's website, business automation services, VendorOS and SchoolOS.",
+  keywords:
+    "Zento terms and conditions, Zento services, VendorOS terms, SchoolOS terms",
+},
 };
 
 function SEO() {
@@ -121,12 +138,16 @@ function WebsiteLayout({ theme, toggleTheme }) {
           <Route path="/services" element={<Services />} />
           <Route path="/vendoros" element={<VendorOS />} />
           <Route path="/about" element={<About />} />
+          
           <Route
             path="/case-studies"
             element={<CaseStudies />}
           />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/privacy" element={<PrivacyPolicy />}
+           />
+           <Route path="/terms" element={<Terms />} />
+           <Route path="/feedback" element={<Feedback />} />
           <Route
             path="*"
             element={<div className="not-found">
@@ -141,7 +162,6 @@ function WebsiteLayout({ theme, toggleTheme }) {
     </>
   );
 }
-
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -164,7 +184,13 @@ function App() {
   };
 
   return (
-    <BrowserRouter>
+    <BrowserRouter
+      basename="/zento"
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+      }}
+    >
       <WebsiteLayout
         theme={theme}
         toggleTheme={toggleTheme}
@@ -172,6 +198,5 @@ function App() {
     </BrowserRouter>
   );
 }
-
 
 export default App;
