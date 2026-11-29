@@ -20,6 +20,9 @@ import Contact from "./pages/Contact";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Terms from "./pages/Terms";
 import Feedback from "./pages/Feedback";
+import ReportProblem from "./pages/ReportProblem";
+import FAQ from "./pages/FAQ";
+import CookiePolicy from "./pages/CookiePolicy";
 import "./styles.css";
 
 // SEO metadata for each page
@@ -148,6 +151,9 @@ function WebsiteLayout({ theme, toggleTheme }) {
            />
            <Route path="/terms" element={<Terms />} />
            <Route path="/feedback" element={<Feedback />} />
+           <Route path="/report-problem" element={<ReportProblem />} />
+           <Route path="/faq" element={<FAQ />} />
+           <Route path="/cookie-policy" element={<CookiePolicy />} />
           <Route
             path="*"
             element={<div className="not-found">

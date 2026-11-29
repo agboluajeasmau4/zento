@@ -36,9 +36,13 @@ function Footer() {
           <Link to="/vendoros">Zento VendorOS</Link>
           <Link to="/about">About Zento</Link>
           <Link to="/case-studies">Case Studies</Link>
-          <Link to="/privacy">Privacy Policy</Link>
-           <Link to="/terms">Terms & Conditions</Link>
-            <Link to="/feedback">Feedback</Link>
+          
+         <Link to="/faq">FAQs</Link>
+        <Link to="/feedback">Feedback</Link>
+        <Link to="/report-problem">Report a Problem</Link>
+        <Link to="/terms">Terms & Conditions</Link>
+        <Link to="/privacy">Privacy Policy</Link>
+        <Link to="/cookie-policy">Cookie Policy</Link>
         </div>
 
         {/* Contact */}
